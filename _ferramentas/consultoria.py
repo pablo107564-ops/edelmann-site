@@ -289,7 +289,7 @@ CSS_CAMPOS = '.form input,.form select,.form textarea{border-color:#7A8BA6}\n.fo
 CSS_ACESS = '.site-footer nav a.acess{gap:.45rem;font-weight:600}\n.acess svg{width:1.5rem;height:1.5rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n'
 # topo escuro das páginas de produto: a trilha some sem isto (cor própria do item atual), e "soon" é a bolinha vazada de quem ainda não está em operação
 CSS_TOPO = '.hero .crumbs [aria-current]{color:#fff}\n.hero .crumbs li+li::before{color:var(--on-night)}\n.hero .status{margin-right:.5rem}\n.status.soon::before{background:transparent;border:1.5px solid var(--gold-soft);box-shadow:none}\n'
-TOPO_ESCURO = ('agente-whatsapp/index.html', 'balcao/index.html', 'chamados/index.html', 'leitor-de-bolso/index.html')
+TOPO_ESCURO = ('agente-whatsapp/index.html', 'balcao/index.html', 'chamados/index.html')
 
 def comum(p, s):
     """Menu, botão do topo, rodapé e faixa de chamada genérica: iguais em todas as páginas."""
@@ -474,12 +474,12 @@ s = com_css(s, '.app>p.app-go{margin-bottom:0}\n.app>p.app-demo{position:relativ
 s = com_css(s, '@media (min-width:1100px){.apps{grid-template-columns:repeat(3,minmax(0,1fr))}}\n', 'Soluções em 3 colunas')
 wr('produtos/index.html', comum('produtos/index.html', s))
 
-APPS = ['agente-whatsapp/index.html', 'balcao/index.html', 'chamados/index.html', 'leitor-de-bolso/index.html', 'leitor-de-bolso/privacidade.html']
+APPS = ['agente-whatsapp/index.html', 'balcao/index.html', 'chamados/index.html']  # Leitor de Bolso retirado em 11/12/2026 (/leitor-de-bolso/ redireciona)
 for p in APPS + ['privacidade/index.html', 'acessibilidade/index.html', '404.html']:
     s = rd(p)
     if p in TOPO_ESCURO: s = com_css(s, CSS_TOPO, 'Topo escuro')
     if p == 'privacidade/index.html':
-        s = re.sub(r'Última atualização: [^<]*\.', 'Última atualização: 14 de novembro de 2026.', s)
+        s = re.sub(r'Última atualização: [^<]*\.', 'Última atualização: 11 de dezembro de 2026.', s)
         s = descricao(s, 'Política de privacidade da Edelmann Tecnologia: como tratamos os dados pessoais recebidos no site e nos atendimentos, conforme a LGPD.')
     if p == '404.html':
         s = re.sub(r'<ul class="svc-links">.*?</ul>', lambda m: '<ul class="svc-links">\n' + '\n'.join(
@@ -489,11 +489,11 @@ for p in APPS + ['privacidade/index.html', 'acessibilidade/index.html', '404.htm
 
 # ---------- 6. sitemap ----------
 s = rd('sitemap.xml')
-for u in ('', 'itaituba/', 'sobre/', 'contato/', 'produtos/', 'agente-whatsapp/', 'chamados/', 'balcao/', 'privacidade/', 'acessibilidade/',
-          'leitor-de-bolso/', 'leitor-de-bolso/privacidade.html'):  # alteradas em 29/10 (JSON-LD, rodapé ou texto)
+for u in ('', 'itaituba/', 'sobre/', 'contato/', 'produtos/', 'agente-whatsapp/', 'chamados/', 'balcao/', 'privacidade/', 'acessibilidade/'):  # alteradas em 29/10 (JSON-LD, rodapé ou texto)
     d = '2026-11-02' if u in ('', 'itaituba/', 'contato/', 'produtos/', 'agente-whatsapp/', 'balcao/', 'privacidade/', 'acessibilidade/') else '2026-10-29'  # 02/11: situação das soluções, política e acessibilidade
     if u == 'balcao/': d = '2026-11-07'  # 07/11: seção Demonstração com vídeos
-    if u in ('agente-whatsapp/', 'chamados/', 'balcao/', 'privacidade/'): d = '2026-11-14'  # 14/11: revisão (backup, NFC-e, contatos, Cloudflare)
+    if u in ('agente-whatsapp/', 'chamados/', 'balcao/'): d = '2026-11-14'
+    if u == 'privacidade/': d = '2026-12-11'  # 11/12: tirada a menção ao Leitor de Bolso  # 14/11: revisão (backup, NFC-e, contatos, Cloudflare)
     s = re.sub(r'(<loc>https://edelmann\.com\.br/' + re.escape(u) + r'</loc><lastmod>)[^<]*', r'\g<1>' + d, s)
 if '<loc>https://edelmann.com.br/santarem/</loc>' not in s:
     s = s.replace('</urlset>', '  <url><loc>https://edelmann.com.br/santarem/</loc><lastmod>2026-11-03</lastmod></url>\n</urlset>')
