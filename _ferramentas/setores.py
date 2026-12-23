@@ -157,5 +157,5 @@ def gerar(slug, nome, h1, desc, quem, dores, ganhos):
 
 for st in SETORES: gerar(*st)
 
-for slug, *_ in SETORES: sitemap_add(f'{URL}/setores/{slug}/', '2026-11-02' if slug in ('comercio', 'saude') else '2026-10-29')
+for slug, *_ in SETORES: sitemap_add(f'{URL}/setores/{slug}/', {'comercio': '2026-12-23', 'saude': '2026-11-02'}.get(slug, '2026-10-29'))
 print('ok', len(SETORES), 'setores')
