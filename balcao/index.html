@@ -358,9 +358,18 @@ main:focus{outline:none}
 .tbl th,.tbl td{padding:.7rem .75rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .tbl thead th{font-size:.875rem;font-weight:600;color:var(--ink)}
 .tbl tbody th{font-weight:400}
-.tbl tbody td{width:38%}
 .tbl .nosso{background:rgba(37,99,235,.06);color:var(--ink);font-weight:600}
 @media (max-width:480px){.tbl table{font-size:.875rem}.tbl th,.tbl td{padding:.7rem .5rem}}
+.versus table{min-width:56rem;table-layout:fixed}
+.versus th,.versus tbody td{width:auto;text-align:center;vertical-align:middle}
+.versus thead th{vertical-align:bottom;font-size:.8125rem;line-height:1.35}
+.versus thead th.nosso{font-size:1.0625rem}
+.versus thead td,.versus tbody th{position:sticky;left:0;z-index:1;width:10.5rem;background:var(--paper);text-align:left}
+.versus small{display:block;font-size:.8125rem;font-weight:400;line-height:1.3;color:var(--muted)}
+.versus .i{display:block;width:1.5rem;height:1.5rem;margin:0 auto;stroke-width:2.25}
+.versus .sim{color:#15803d}
+.versus .nao{color:#b42318}
+@media (max-width:480px){.versus table{min-width:50rem}.versus thead td,.versus tbody th{width:7.5rem}}
 
 /* Como começar */
 .steps{display:grid;grid-template-columns:1fr;row-gap:3rem;padding:0;list-style:none;counter-reset:s}
@@ -899,6 +908,8 @@ body,body.home{background:var(--bg)}
       <rect x="36" y="31" width="4" height="5" rx="1" fill="#5FDDEC"/>
     </symbol>
     <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.2 2.4 2.4 4.6-4.8"/></symbol>
+    <symbol id="i-sim" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-nao" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
     <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M2.5 3h2.4l2 12.2A2 2 0 0 0 8.9 17h8.6a2 2 0 0 0 2-1.6L21 7H6"/></symbol>
     <symbol id="i-bread" viewBox="0 0 24 24"><path d="M4 13a8 6 0 0 1 16 0v5.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="m9 9.5 1.2 2.5M12.3 8.8l1.2 2.5M15.5 9.8l.9 1.9"/></symbol>
     <symbol id="i-bottle" viewBox="0 0 24 24"><path d="M10 2.5h4M10.5 2.5v4.2L8.2 10a2 2 0 0 0-.2.9V20a1.5 1.5 0 0 0 1.5 1.5h5A1.5 1.5 0 0 0 16 20v-9.1a2 2 0 0 0-.2-.9l-2.3-3.3V2.5"/><path d="M8 13.5h8"/></symbol>
@@ -1273,22 +1284,21 @@ body,body.home{background:var(--bg)}
       <p style="margin-top:1.5rem;color:var(--muted)">Se a página de pagamento não abrir, escreva para <a href="mailto:suporte@edelmann.com.br?subject=Balc%C3%A3o%20PDV%20-%20Edelmann%20Tecnologia">suporte@edelmann.com.br</a> que a gente resolve.</p>
       <div class="versus">
         <h3 id="versus-titulo">O Balcão e os concorrentes</h3>
-        <p>O que o Balcão entrega, ao lado do que outros sistemas de caixa vendidos no Brasil dizem nos próprios sites.</p>
+        <p>Cada coluna é um sistema de caixa ou de gestão vendido no Brasil, descrito pelo tipo dele.</p>
         <div class="tbl" role="region" aria-labelledby="versus-titulo" tabindex="0">
           <table>
-            <thead><tr><td></td><th scope="col" class="nosso">Balcão</th><th scope="col">Concorrentes</th></tr></thead>
+            <thead><tr><td></td><th scope="col" class="nosso">Balcão</th><th scope="col">Sistema online para loja virtual</th><th scope="col">Sistema online de controle financeiro</th><th scope="col">Sistema para empresa maior, com preço pelo faturamento</th><th scope="col">Sistema online com caixa que segue sem internet</th><th scope="col">Programa instalado no computador</th><th scope="col">Sistema para restaurante e delivery</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Vender sem internet</th><td class="nosso">Continua vendendo. A nota fiscal espera a internet voltar.</td><td>Dos 12 pesquisados, 8 continuam vendendo e 4 param.</td></tr>
-              <tr><th scope="row">Prazo sem internet</th><td class="nosso">Até 30 dias.</td><td>Dos 8 que continuam, 2 informam 7 dias. Os outros 6 não informam prazo.</td></tr>
-              <tr><th scope="row">Usuários</th><td class="nosso">Sem limite, em até 3 computadores. Cada computador a mais custa R$&nbsp;42,50 por mês.</td><td>Dos 9 que informam, 7 limitam os usuários em pelo menos um plano e 2 não limitam.</td></tr>
-              <tr><th scope="row">Caixas em rede sem internet</th><td class="nosso">Incluído.</td><td>Alguns também fazem, às vezes só em um plano mais caro.</td></tr>
-              <tr><th scope="row">Preço</th><td class="nosso">R$&nbsp;250 por mês, em um plano só.</td><td>Há mais baratos e mais caros. É comum o preço mudar por plano ou por número de usuários.</td></tr>
-              <tr><th scope="row">Cancelar</th><td class="nosso">Sem fidelidade nem multa.</td><td>Dos 7 que informam, 4 cobram multa para sair antes do fim do plano anual ou de fidelidade e 3 não cobram.</td></tr>
-              <tr><th scope="row">O que o Balcão ainda não tem</th><td class="nosso">Maquininha integrada, Pix com baixa automática, boleto, várias lojas juntas e venda em marketplace.</td><td>Vários têm um ou mais desses recursos, às vezes com custo extra.</td></tr>
+              <tr><th scope="row">Vende sem internet</th><td class="nosso"><svg class="i sim" role="img" aria-label="Sim"><use href="#i-sim"/></svg></td><td><svg class="i nao" role="img" aria-label="Não"><use href="#i-nao"/></svg></td><td><svg class="i nao" role="img" aria-label="Não"><use href="#i-nao"/></svg></td><td><svg class="i sim" role="img" aria-label="Sim"><use href="#i-sim"/></svg></td><td><svg class="i sim" role="img" aria-label="Sim"><use href="#i-sim"/></svg></td><td><svg class="i sim" role="img" aria-label="Sim"><use href="#i-sim"/></svg></td><td><svg class="i sim" role="img" aria-label="Sim"><use href="#i-sim"/></svg></td></tr>
+              <tr><th scope="row">Quanto tempo vende sem internet</th><td class="nosso">30 dias</td><td><small>não vende</small></td><td><small>não vende</small></td><td><small>não informa</small></td><td>7 dias</td><td><small>não informa</small></td><td><small>não informa</small></td></tr>
+              <tr><th scope="row">Vários caixas em rede sem internet</th><td class="nosso"><svg class="i sim" role="img" aria-label="Sim"><use href="#i-sim"/></svg></td><td><svg class="i nao" role="img" aria-label="Não"><use href="#i-nao"/></svg></td><td><svg class="i nao" role="img" aria-label="Não"><use href="#i-nao"/></svg></td><td><small>não informa</small></td><td><svg class="i sim" role="img" aria-label="Sim"><use href="#i-sim"/></svg></td><td><svg class="i sim" role="img" aria-label="Sim"><use href="#i-sim"/></svg><small>nos planos maiores</small></td><td><svg class="i sim" role="img" aria-label="Sim"><use href="#i-sim"/></svg><small>nos planos maiores</small></td></tr>
+              <tr><th scope="row">Usuários sem limite</th><td class="nosso"><svg class="i sim" role="img" aria-label="Sim"><use href="#i-sim"/></svg><small>em até 3 computadores</small></td><td><svg class="i nao" role="img" aria-label="Não"><use href="#i-nao"/></svg><small>só no plano maior</small></td><td><svg class="i nao" role="img" aria-label="Não"><use href="#i-nao"/></svg><small>de 1 a 15, pelo plano</small></td><td><svg class="i sim" role="img" aria-label="Sim"><use href="#i-sim"/></svg></td><td><svg class="i nao" role="img" aria-label="Não"><use href="#i-nao"/></svg><small>de 1 a 7, pelo plano</small></td><td><svg class="i sim" role="img" aria-label="Sim"><use href="#i-sim"/></svg></td><td><small>não informa</small></td></tr>
+              <tr><th scope="row">Sai quando quiser, sem multa</th><td class="nosso"><svg class="i sim" role="img" aria-label="Sim"><use href="#i-sim"/></svg></td><td><svg class="i sim" role="img" aria-label="Sim"><use href="#i-sim"/></svg></td><td><svg class="i nao" role="img" aria-label="Não"><use href="#i-nao"/></svg><small>multa no plano anual</small></td><td><svg class="i sim" role="img" aria-label="Sim"><use href="#i-sim"/></svg></td><td><svg class="i sim" role="img" aria-label="Sim"><use href="#i-sim"/></svg></td><td><svg class="i sim" role="img" aria-label="Sim"><use href="#i-sim"/></svg></td><td><svg class="i nao" role="img" aria-label="Não"><use href="#i-nao"/></svg><small>multa de 20%</small></td></tr>
+              <tr><th scope="row">Um plano só, com todas as funções</th><td class="nosso"><svg class="i sim" role="img" aria-label="Sim"><use href="#i-sim"/></svg></td><td><svg class="i nao" role="img" aria-label="Não"><use href="#i-nao"/></svg></td><td><svg class="i nao" role="img" aria-label="Não"><use href="#i-nao"/></svg></td><td><svg class="i nao" role="img" aria-label="Não"><use href="#i-nao"/></svg><small>caixa cobrado à parte</small></td><td><svg class="i nao" role="img" aria-label="Não"><use href="#i-nao"/></svg></td><td><svg class="i nao" role="img" aria-label="Não"><use href="#i-nao"/></svg></td><td><svg class="i nao" role="img" aria-label="Não"><use href="#i-nao"/></svg></td></tr>
             </tbody>
           </table>
         </div>
-        <p class="fonte">Pesquisa nas páginas oficiais de cada sistema, em 23/12/2026. O total muda de uma linha para outra porque só entra quem informa aquele item no site. Preços e recursos podem mudar.</p>
+        <p class="fonte">Pesquisa nas páginas oficiais de cada sistema, em 23/12/2026. “Não informa” quer dizer que não achamos esse item nas páginas consultadas. Sem internet, a venda continua e a nota fiscal espera a conexão voltar. Planos e recursos podem mudar.</p>
       </div>
     </div>
   </section>
