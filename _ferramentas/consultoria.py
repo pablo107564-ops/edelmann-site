@@ -493,10 +493,10 @@ for u in ('', 'itaituba/', 'sobre/', 'contato/', 'produtos/', 'agente-whatsapp/'
     d = '2026-11-02' if u in ('', 'itaituba/', 'contato/', 'produtos/', 'agente-whatsapp/', 'balcao/', 'privacidade/', 'acessibilidade/') else '2026-10-29'  # 02/11: situação das soluções, política e acessibilidade
     if u == 'balcao/': d = '2026-11-07'  # 07/11: seção Demonstração com vídeos
     if u in ('agente-whatsapp/', 'chamados/', 'balcao/'): d = '2026-11-14'
-    if u in ('balcao/', 'produtos/'): d = '2026-12-23'
+    if u in ('balcao/', 'produtos/', 'itaituba/'): d = '2026-12-23'
     if u == 'privacidade/': d = '2026-12-11'  # 11/12: tirada a menção ao Leitor de Bolso  # 14/11: revisão (backup, NFC-e, contatos, Cloudflare)
     s = re.sub(r'(<loc>https://edelmann\.com\.br/' + re.escape(u) + r'</loc><lastmod>)[^<]*', r'\g<1>' + d, s)
 if '<loc>https://edelmann.com.br/santarem/</loc>' not in s:
-    s = s.replace('</urlset>', '  <url><loc>https://edelmann.com.br/santarem/</loc><lastmod>2026-11-03</lastmod></url>\n</urlset>')
+    s = s.replace('</urlset>', '  <url><loc>https://edelmann.com.br/santarem/</loc><lastmod>2026-12-23</lastmod></url>\n</urlset>')
 wr('sitemap.xml', s)
 print('ok:', s.count('<url>'), 'URLs no sitemap')
