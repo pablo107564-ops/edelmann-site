@@ -354,13 +354,13 @@ main:focus{outline:none}
 .versus .tbl{margin-top:1.75rem}
 .versus .fonte{font-size:.875rem}
 .tbl{overflow-x:auto;padding-bottom:1.5rem}
-.tbl table{width:100%;min-width:46rem;border-collapse:collapse;font-size:.9375rem;line-height:1.4}
-.tbl th,.tbl td{padding:.7rem .75rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.tbl table{width:100%;border-collapse:collapse;font-size:.9375rem;line-height:1.4}
+.tbl th,.tbl td{padding:.7rem .75rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .tbl thead th{font-size:.875rem;font-weight:600;color:var(--ink)}
 .tbl tbody th{font-weight:400}
-.tbl thead td+th,.tbl thead th+th,.tbl td{width:21%;text-align:center}
+.tbl tbody td{width:38%}
 .tbl .nosso{background:rgba(37,99,235,.06);color:var(--ink);font-weight:600}
-.tbl thead small{display:block;margin-top:.15rem;font-size:.8125rem;font-weight:400;color:var(--muted)}
+@media (max-width:480px){.tbl table{font-size:.875rem}.tbl th,.tbl td{padding:.7rem .5rem}}
 
 /* Como começar */
 .steps{display:grid;grid-template-columns:1fr;row-gap:3rem;padding:0;list-style:none;counter-reset:s}
@@ -1272,22 +1272,23 @@ body,body.home{background:var(--bg)}
       <p style="margin-top:1.5rem;color:var(--muted)">A mensalidade inclui até 1.000 cupons fiscais (NFC-e) por mês, por loja; acima disso, a cobrança é à parte. A emissão começa depois da ativação, com o certificado digital da loja e os dados fiscais confirmados pelo contador.</p>
       <p style="margin-top:1.5rem;color:var(--muted)">Se a página de pagamento não abrir, escreva para <a href="mailto:suporte@edelmann.com.br?subject=Balc%C3%A3o%20PDV%20-%20Edelmann%20Tecnologia">suporte@edelmann.com.br</a> que a gente resolve.</p>
       <div class="versus">
-        <h3 id="versus-titulo">O Balcão e outros sistemas</h3>
-        <p>De cada empresa, o plano mais barato que traz frente de caixa, balança e <span style="white-space:nowrap">NFC-e</span>, na cobrança mês a mês.</p>
+        <h3 id="versus-titulo">O Balcão e os concorrentes</h3>
+        <p>O que o Balcão entrega, ao lado do que outros sistemas de caixa vendidos no Brasil dizem nos próprios sites.</p>
         <div class="tbl" role="region" aria-labelledby="versus-titulo" tabindex="0">
           <table>
-            <thead><tr><td></td><th scope="col" class="nosso">Balcão<small>Completo</small></th><th scope="col">Bling<small>Titânio</small></th><th scope="col">GestãoClick<small>Prata</small></th><th scope="col">vhsys<small>Completo</small></th></tr></thead>
+            <thead><tr><td></td><th scope="col" class="nosso">Balcão</th><th scope="col">Concorrentes</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Mensalidade</th><td class="nosso">R$&nbsp;250</td><td>a partir de R$&nbsp;120</td><td>R$&nbsp;306,15</td><td>R$&nbsp;359</td></tr>
-              <tr><th scope="row">O que está incluído</th><td class="nosso">3 computadores, usuários sem limite</td><td>50 usuários</td><td>3 usuários</td><td>5 usuários</td></tr>
-              <tr><th scope="row">Vende sem internet</th><td class="nosso">Sim, até 30 dias</td><td>Não</td><td>Sim, até 7 dias</td><td>Não</td></tr>
-              <tr><th scope="row">Balança no caixa</th><td class="nosso">Sim</td><td>Sim</td><td>Sim</td><td>Por etiqueta</td></tr>
-              <tr><th scope="row">Atendimento</th><td class="nosso">Presencial de Itaituba a Santarém, e à distância</td><td>Telefone, chat e ticket</td><td>Telefone, WhatsApp, chat e <span style="white-space:nowrap">e-mail</span></td><td>Telefone e WhatsApp</td></tr>
-              <tr><th scope="row">Nota fiscal (<span style="white-space:nowrap">NFC-e</span>)</th><td class="nosso">Sim, até 1.000 por mês</td><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+              <tr><th scope="row">Vender sem internet</th><td class="nosso">Continua vendendo. A nota fiscal espera a internet voltar.</td><td>Dos 12 pesquisados, 8 continuam vendendo e 4 param.</td></tr>
+              <tr><th scope="row">Prazo sem internet</th><td class="nosso">Até 30 dias.</td><td>Dos 8 que continuam, 2 informam 7 dias. Os outros 6 não informam prazo.</td></tr>
+              <tr><th scope="row">Usuários</th><td class="nosso">Sem limite, em até 3 computadores. Cada computador a mais custa R$&nbsp;42,50 por mês.</td><td>Dos 9 que informam, 7 limitam os usuários em pelo menos um plano e 2 não limitam.</td></tr>
+              <tr><th scope="row">Caixas em rede sem internet</th><td class="nosso">Incluído.</td><td>Alguns também fazem, às vezes só em um plano mais caro.</td></tr>
+              <tr><th scope="row">Preço</th><td class="nosso">R$&nbsp;250 por mês, em um plano só.</td><td>Há mais baratos e mais caros. É comum o preço mudar por plano ou por número de usuários.</td></tr>
+              <tr><th scope="row">Cancelar</th><td class="nosso">Sem fidelidade nem multa.</td><td>Dos 7 que informam, 4 cobram multa para sair antes do fim do plano anual ou de fidelidade e 3 não cobram.</td></tr>
+              <tr><th scope="row">O que o Balcão ainda não tem</th><td class="nosso">Maquininha integrada, Pix com baixa automática, boleto, várias lojas juntas e venda em marketplace.</td><td>Vários têm um ou mais desses recursos, às vezes com custo extra.</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="fonte">Dados dos sites de cada empresa, consultados em 23/12/2026: <a href="https://www.bling.com.br/planos-e-precos" rel="nofollow noopener">Bling</a>, <a href="https://gestaoclick.com.br/planos/" rel="nofollow noopener">GestãoClick</a> (<a href="https://gestaoclick.com.br/segmentos/pdv-hortifruti/" rel="nofollow noopener">venda sem internet</a>) e <a href="https://www.vhsys.com.br/planos/" rel="nofollow noopener">vhsys</a> (<a href="https://ajuda.vhsys.com.br/categorias/vendas/pdv-configuracao-da-etiqueta-da-balanca" rel="nofollow noopener">balança</a>). No plano anual, o GestãoClick sai por R$&nbsp;199 e o vhsys por R$&nbsp;287,20 ao mês. Preços e recursos podem mudar. As marcas são dos seus donos.</p>
+        <p class="fonte">Pesquisa nas páginas oficiais de cada sistema, em 23/12/2026. O total muda de uma linha para outra porque só entra quem informa aquele item no site. Preços e recursos podem mudar.</p>
       </div>
     </div>
   </section>
