@@ -58,7 +58,7 @@ FAQ_SETOR = {
     ('Preciso trocar o sistema de vendas que já uso?',
      'Só se não atender o seu negócio. Primeiro entendemos como você vende hoje e só recomendamos a troca quando ela traz retorno, sempre explicando o motivo.'),
     ('E se a internet cair na hora de vender?',
-     'Esse é um ponto que avaliamos com atenção. O Balcão PDV, solução nossa, funciona sem internet, para o caixa continuar vendendo no horário de maior movimento. A emissão de NFC-e está em homologação.'),
+     'Esse é um ponto que avaliamos com atenção. O Balcão PDV, solução nossa, funciona sem internet, para o caixa continuar vendendo no horário de maior movimento. Ele também emite NFC-e, e para isso precisa de conexão.'),
     ('Dá para ter estoque, caixa e financeiro conversando entre si?',
      'Sim, esse é um objetivo frequente no comércio. Avaliamos o que você já usa e indicamos se vale integrar o que existe ou mudar, sem empurrar nada que não traga retorno.'),
   ],
