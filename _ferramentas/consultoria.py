@@ -128,12 +128,12 @@ SINAIS = f'''  <section class="section" id="sinais" aria-labelledby="sinais-titu
     </div>
   </section>'''
 STATS = '''      <ul class="stats reveal">
-        <li><b>15+</b><span>anos de experiência em TI, em empresas de comércio, saúde, educação e outros setores</span></li>
+        <li><b>Presencial</b><span>de Itaituba a Santarém, com a visita combinada antes; em outras cidades, por videochamada</span></li>
         <li><b>Ponta a ponta</b><span>do diagnóstico à execução: planejamos, implantamos e acompanhamos junto com a sua equipe</span></li>
         <li><b>Rigor</b><span>a mesma exigência de prazo, documentação e prestação de contas dos contratos públicos</span></li>
       </ul>'''
-# faixa logo abaixo do topo (início e Itaituba): os números da experiência
-PROOF = f'''  <section class="proof" aria-label="A Edelmann em números">
+# faixa logo abaixo do topo (início e Itaituba): como a empresa trabalha
+PROOF = f'''  <section class="proof" aria-label="Como a Edelmann trabalha">
     <div class="wrap">
 {STATS}
     </div>
@@ -272,6 +272,7 @@ RODAPE = '''<ul>
           <li><a href="/contato/">Contato</a></li>
           <li><a href="/privacidade/">Privacidade</a></li>
           <li><a href="https://www.instagram.com/edelmann.tecnologia/" target="_blank" rel="noopener" data-goatcounter-click="rodape-instagram">Instagram<span class="sr"> (abre em nova aba)</span></a></li>
+          <li><a href="https://www.facebook.com/Edelmann.Tecnologia" target="_blank" rel="noopener" data-goatcounter-click="rodape-facebook">Facebook<span class="sr"> (abre em nova aba)</span></a></li>
           <li><a class="acess" href="/acessibilidade/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="7" r="1.4" fill="currentColor" stroke="none"/><path d="M6.8 9.7c3.4.9 7 .9 10.4 0M12 10.6v3.9m0 0-2.5 4.4m2.5-4.4 2.5 4.4"/></svg>Acessibilidade</a></li>
         </ul>'''
 
@@ -301,6 +302,7 @@ def comum(p, s):
     rodape = RODAPE.replace('          <li><a href="/suporte/">Suporte técnico</a></li>\n', '') if p.startswith('leitor-de-bolso') else RODAPE  # o Leitor de Bolso não muda
     s = re.sub(r'(<nav aria-label="Rodapé">\s*)<ul>.*?</ul>', lambda m: m.group(1) + rodape, s, count=1, flags=re.S)
     s = re.sub(r'(<a class="wa-float" href=")[^"]*"', lambda m: m.group(1) + WA + '"', s, count=1)  # botão flutuante com a mesma mensagem dos outros botões
+    s = re.sub(r'(<div class="legal">\s*<p>© 2026 Edelmann Tecnologia · <a href="/itaituba/">Itaituba, Pará</a>)[^<]*</p>', r'\1 · Atendimento todos os dias, das 9h às 17h</p>', s, count=1)
     s = com_css(s, CSS_REVELA, 'Primeira tela sem atraso')
     s = com_css(s, CSS_TOQUE, 'Alvos de toque')
     s = com_css(s, CSS_ACESS, 'Símbolo de acessibilidade')
@@ -390,7 +392,9 @@ def ld_empresa(s):
                            app('Balcão PDV', '/balcao/'), app('Agente de IA no WhatsApp', '/agente-whatsapp/'), app('Sistema de Chamados', '/chamados/')]
         o['contactPoint'] = {'@type': 'ContactPoint', 'telephone': '+55-93-99222-2945', 'contactType': 'customer service',
                              'areaServed': 'BR', 'availableLanguage': 'pt-BR'}
-        o['sameAs'] = ['https://www.instagram.com/edelmann.tecnologia/']
+        o['sameAs'] = ['https://www.instagram.com/edelmann.tecnologia/', 'https://www.facebook.com/Edelmann.Tecnologia']
+        o['openingHoursSpecification'] = {'@type': 'OpeningHoursSpecification', 'opens': '09:00', 'closes': '17:00',
+                                          'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']}
         return '<script type="application/ld+json">\n' + json.dumps(o, ensure_ascii=False, indent=2) + '\n</script>'
     return re.sub(r'<script type="application/ld\+json">\n(.*?)\n</script>', f, s, flags=re.S)
 
@@ -494,6 +498,7 @@ for u in ('', 'itaituba/', 'sobre/', 'contato/', 'produtos/', 'agente-whatsapp/'
     if u == 'balcao/': d = '2026-11-07'  # 07/11: seção Demonstração com vídeos
     if u in ('agente-whatsapp/', 'chamados/', 'balcao/'): d = '2026-11-14'
     if u in ('balcao/', 'produtos/', 'itaituba/'): d = '2026-12-23'
+    if u in ('', 'sobre/', 'contato/'): d = '2026-12-24'  # 24/12: sem "15+ anos", horário e Facebook
     if u == 'privacidade/': d = '2026-12-11'  # 11/12: tirada a menção ao Leitor de Bolso  # 14/11: revisão (backup, NFC-e, contatos, Cloudflare)
     s = re.sub(r'(<loc>https://edelmann\.com\.br/' + re.escape(u) + r'</loc><lastmod>)[^<]*', r'\g<1>' + d, s)
 if '<loc>https://edelmann.com.br/santarem/</loc>' not in s:
